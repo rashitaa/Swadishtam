@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Swadishtam — Sweets, Snacks &amp; North Indian · Indirapuram · Since 2007</title>
+  <meta name="description" content="Swadishtam, G.C. Shopics, Mall Road, Ahinsa Khand 2, Indirapuram. Mithai, namkeen, North Indian, Chinese and tandoori since 2007. Order for delivery on WhatsApp.">
+  <meta name="theme-color" content="#f3eadb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Swadishtam · Indirapuram · Since 2007">
+  <meta property="og:description" content="Sweet & savoury on Mall Road, Ahinsa Khand 2. Browse the menu and order on WhatsApp.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:wght@400..600&family=Tiro+Devanagari+Hindi&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/food/tikka-skewer-900.webp 900w, assets/images/food/tikka-skewer-1600.webp 1600w" imagesizes="(max-width: 640px) 84vw, 52vw">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
+    <svg class="loader__stack" viewBox="0 0 120 112">
+      <circle cx="30" cy="88" r="15"/><circle cx="60" cy="88" r="15"/><circle cx="90" cy="88" r="15"/>
+      <circle cx="45" cy="62" r="15"/><circle cx="75" cy="62" r="15"/><circle cx="60" cy="36" r="15"/>
+    </svg>
+  </div>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#top" aria-label="Swadishtam, back to top">
+      <img src="assets/icons/logo-badge.png" width="72" height="72" alt="Swadishtam logo">
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#plates">Counters</a>
+      <a href="#mithai">Mithai</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="nav__order" type="button" data-open-cart aria-haspopup="dialog">
+      <span class="nav__order-label">Your order</span> <span class="count" data-cart-count>0</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- HERO: sweet [dish] & savoury (restored v3 composition) -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <p class="hero__kicker"><span data-status class="status"><i></i><span>Indirapuram</span></span><span class="dot" aria-hidden="true"></span>Since 2007</p>
+
+      <div class="hero__comp">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line hero__line--top"><span>Sweet</span></span>
+          <span class="sr-only"> and </span>
+          <span class="hero__line hero__line--bot"><span><em>&amp;</em> savoury</span></span>
+        </h1>
+        <div class="hero__dish" data-dish aria-hidden="true">
+          <img class="dish-layer dish-layer--main" src="assets/images/food/tikka-skewer-1600.webp" srcset="assets/images/food/tikka-skewer-900.webp 900w, assets/images/food/tikka-skewer-1600.webp 1600w" sizes="(max-width: 640px) 84vw, 52vw" alt="" width="1600" height="456" data-depth="1" draggable="false" fetchpriority="high">
+          <span class="hero__hint">Drag me</span>
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <p>Mithai, namkeen, bakes, Chinese and North Indian. Five counters behind one door on Mall Road.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--dark magnetic" href="#menu">Start an order</a>
+          <a class="btn btn--line" data-directions href="#" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATEMENT / ABOUT (restored v2 version) -->
+    <section class="statement" aria-label="About Swadishtam">
+      <p class="statement__text" data-fill>Since 2007, the brown board on Mall Road has promised five things: sweets, snacks, bakery, Chinese and North Indian. The name keeps it simple. <span lang="hi">स्वादिष्टम्</span> means delicious.</p>
+    </section>
+
+    <!-- CATEGORY PLATES -->
+    <section class="plates" id="plates" aria-roledescription="carousel" aria-label="Food categories" data-plates>
+      <div class="plates__type">
+        <p class="plates__count"><span data-p-no>01</span><span class="plates__bar"><i data-p-bar></i></span><span data-p-total>04</span></p>
+        <h2 class="plates__name"><span class="plates__en" data-p-en></span><span class="plates__hi" lang="hi" data-p-hi></span></h2>
+        <p class="plates__desc" data-p-desc></p>
+        <button class="btn btn--cream" type="button" data-p-cta></button>
+      </div>
+      <div class="plates__stage" data-p-stage>
+        <p class="plates__ghost" aria-hidden="true" data-p-ghost></p>
+        <figure class="plate" data-plate>
+          <span class="plate__glow" aria-hidden="true"></span>
+          <span class="plate__shadow" aria-hidden="true"></span>
+          <img class="plate__food" data-p-img alt="" draggable="false">
+        </figure>
+      </div>
+      <div class="plates__nav">
+        <button class="round" type="button" data-p-prev aria-label="Previous category">←</button>
+        <div class="plates__tabs" role="tablist" aria-label="Choose a category" data-p-tabs></div>
+        <button class="round" type="button" data-p-next aria-label="Next category">→</button>
+      </div>
+      <p class="plates__note">Illustrative photography</p>
+    </section>
+
+    <!-- MITHAI: the shop's own gift boxes, as a deck you can flick through -->
+    <section class="mithai" id="mithai" aria-labelledby="mithai-title">
+      <div class="mithai__copy">
+        <p class="eyebrow">From the sweets counter</p>
+        <h2 id="mithai-title" class="mithai__title"><span class="mithai__en">Mithai</span><span class="mithai__hi" lang="hi">मिठाई</span></h2>
+        <p class="mithai__lede">From kaju katli and mewa bites to dry-fruit baklava, the counter carries almost every kind of mithai and namkeen. Buy it loose by weight or packed in gift boxes for festivals and functions.</p>
+        <div class="mithai__ctas">
+          <a class="btn btn--dark" data-mithai-ask href="#" target="_blank" rel="noopener">Ask what’s fresh today</a>
+          <a class="btn btn--line" data-bulk href="#" target="_blank" rel="noopener">Order gift boxes</a>
+        </div>
+      </div>
+
+      <div class="deck" data-deck>
+        <p class="deck__hint" aria-hidden="true">Drag the box to see the next one</p>
+        <div class="deck__stage" data-deck-stage tabindex="0" role="group" aria-roledescription="carousel" aria-label="Gift boxes photographed at Swadishtam. Use the arrow keys to flick through."></div>
+        <div class="deck__bar">
+          <p class="deck__cap" aria-live="polite"><span class="deck__no" data-deck-no>01</span><span class="deck__text"><span class="deck__name" data-deck-name></span><span class="deck__note" data-deck-note></span></span></p>
+          <div class="deck__nav">
+            <button class="deck__btn" type="button" data-deck-prev aria-label="Previous box">←</button>
+            <button class="deck__btn" type="button" data-deck-next aria-label="Next box">→</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="mithai__ghost" aria-hidden="true">मिठाई</p>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <!-- the tabletop: stays put behind the card while the menu scrolls -->
+      <div class="menu__table" data-table aria-hidden="true"><div class="menu__surface"></div></div>
+
+      <!-- the menu card, set down on the table -->
+      <div class="mplace" data-mplace>
+        <div class="mplace__shadow" aria-hidden="true"></div>
+        <div class="mcover">
+        <div class="mcard">
+          <i class="mcard__corner mcard__corner--tl" aria-hidden="true"></i><i class="mcard__corner mcard__corner--tr" aria-hidden="true"></i><i class="mcard__corner mcard__corner--bl" aria-hidden="true"></i><i class="mcard__corner mcard__corner--br" aria-hidden="true"></i>
+          <div class="mcard__crest" aria-hidden="true"><span></span><img src="assets/icons/logo-badge.png" width="56" height="56" alt=""><span></span></div>
+          <header class="menu__head">
+            <div>
+              <p class="eyebrow">The menu · <span lang="hi">मेन्यू</span></p>
+              <h2 id="menu-title">Order for <em>delivery.</em></h2>
+              <p class="menu__lede">Add dishes, enter your address and send the order on WhatsApp. Swadishtam confirms availability, delivery charge and time.</p>
+            </div>
+            <div class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label class="sr-only" for="menu-search">Search the menu</label>
+              <input id="menu-search" type="search" placeholder="Search paneer, naan, noodles…" autocomplete="off" data-search>
+              <button type="button" class="search__clear" data-search-clear aria-label="Clear search" hidden>✕</button>
+            </div>
+          </header>
+
+          <div class="menu__grid">
+            <nav class="index" aria-label="Menu sections" data-index>
+              <span class="index__ink" aria-hidden="true" data-ink></span>
+            </nav>
+            <div class="menu__body">
+              <p class="menu__status" data-menu-status role="status" aria-live="polite"></p>
+              <div data-menu></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <!-- the pendant lamp's light falls on the table and the card alike -->
+      <div class="menu__light" aria-hidden="true"><div></div></div>
+
+      <!-- order bar: appears once something is in the order -->
+      <div class="orderbar" data-orderbar aria-hidden="true">
+        <span class="orderbar__count"><b data-ob-count>0</b> items</span>
+        <span class="orderbar__total" data-ob-total>₹0</span>
+        <button class="btn btn--red" type="button" data-open-cart tabindex="-1">View order <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- WORD OF MOUTH: real ratings that roll up, and real reviews printed like bills -->
+    <section class="praise" id="reviews" aria-labelledby="praise-title">
+      <div class="praise__head">
+        <p class="eyebrow">Word of mouth · <span lang="hi">लोगों की ज़ुबानी</span></p>
+        <h2 id="praise-title"><span class="praise__big" data-count-up="0" data-total>0</span> ratings,<br><em>and counting.</em></h2>
+        <p class="praise__lede">What customers have said about the shop on Google Maps, Zomato and magicpin.</p>
+      </div>
+
+      <div class="scores" data-scores></div>
+      <p class="praise__asof" data-asof></p>
+
+      <div class="counter">
+        <div class="counter__copy">
+          <h3 class="counter__title">Fresh from <em>the billing counter.</em></h3>
+          <p class="counter__lede">Real Google reviews of the shop, printed the way the counter prints bills. Tear one off to print the next.</p>
+          <div class="mentions" aria-labelledby="mentions-title">
+            <p class="mentions__title" id="mentions-title">Most mentioned in Google reviews</p>
+            <ol class="mentions__list" data-mentions></ol>
+            <p class="mentions__note">Number of Google reviews that mention each.</p>
+          </div>
+        </div>
+        <div class="printer" data-printer>
+          <div class="printer__pile" data-pile aria-hidden="true"></div>
+          <div class="printer__stage">
+            <div class="printer__out" data-out aria-live="polite"></div>
+            <div class="pm" aria-hidden="true">
+              <div class="pm__top"><span class="pm__slot"></span><span class="pm__cutter"></span></div>
+              <div class="pm__front">
+                <span class="pm__seam"></span>
+                <span class="pm__brand">SWADISHTAM <em>COUNTER 1</em></span>
+                <span class="pm__leds"><span><i class="pm__led pm__led--pwr" data-led></i>POWER</span><span><i class="pm__led pm__led--err"></i>ERROR</span></span>
+                <span class="pm__feed">FEED</span>
+                <span class="pm__vent"></span>
+              </div>
+              <span class="pm__feet"></span>
+            </div>
+          </div>
+          <div class="printer__ctrl">
+            <button class="btn btn--dark" type="button" data-print-next>Tear &amp; print next <span aria-hidden="true">✂</span></button>
+            <span class="printer__no" data-print-no>1 / 3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit__text">
+        <p class="eyebrow">Visit the shop · <span lang="hi">दुकान पर आइए</span></p>
+        <h2 id="visit-title">Find the<br><em>striped awning.</em></h2>
+        <address data-address></address>
+        <p class="visit__inside">Look for the brown board on Mall Road. Inside, the glass counters and shelves hold mithai, namkeen, cakes, chocolates and ready gift packs.</p>
+        <p class="visit__hours" data-hours></p>
+        <div class="visit__far">
+          <span class="visit__far-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+          <p class="visit__dist" data-dist aria-live="polite"><span>How far is the shop from you?</span></p>
+          <button class="btn btn--line visit__far-btn" type="button" data-locate>Measure distance</button>
+        </div>
+        <div class="visit__ctas">
+          <a class="btn btn--dark" data-directions href="#" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn--line" data-tel="0" href="#">Call <span data-tel-label="0"></span></a>
+          <button class="btn btn--line" type="button" data-copy-address>Copy address</button>
+        </div>
+        <div class="visit__social" data-visit-social></div>
+        <a class="visit__bulk" data-bulk href="#" target="_blank" rel="noopener">Ordering for a function or festival? Message the shop →</a>
+      </div>
+      <figure class="visit__photo">
+        <div class="visit__frame"><img src="assets/images/storefront-a-1200.webp" srcset="assets/images/storefront-a-600.webp 600w, assets/images/storefront-a-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" width="1200" height="896" loading="lazy" alt="The Swadishtam shopfront on Mall Road: brown signboard, striped awning and glass counters"></div>
+        <a class="photo-pin" data-directions href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Get directions
+        </a>
+      </figure>
+    </section>
+
+    <!-- LICENCE: the FSSAI number, decoded -->
+    <section class="licence" aria-labelledby="licence-title">
+      <div class="licence__top">
+        <div>
+          <p class="eyebrow">Food safety</p>
+          <h2 id="licence-title">Licensed under <em>FSSAI.</em></h2>
+        </div>
+        <p class="licence__lede">Every food business in India needs an FSSAI registration or licence. This is Swadishtam’s 14-digit number, decoded. Tap any part to see what it means.</p>
+      </div>
+      <div class="decode" data-decode>
+        <div class="decode__num" data-decode-num role="group" aria-label="FSSAI number 22724692000781 in five parts"></div>
+        <div class="decode__foot">
+          <div class="decode__read" aria-live="polite">
+            <p class="decode__k" data-read-k></p>
+            <p class="decode__v" data-read-v></p>
+            <p class="decode__d" data-read-d></p>
+          </div>
+          <div class="decode__act">
+            <button class="ticket__btn" type="button" data-copy-fssai><span data-copy-label>Copy number</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+            <a class="ticket__btn ticket__btn--dark" href="https://foscos.fssai.gov.in/" target="_blank" rel="noopener"><span>Verify on FoSCoS</span><span aria-hidden="true">↗</span></a>
+            <p class="decode__how">On FoSCoS, open <b>FBO Search</b>, paste the number and fill in the captcha.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-footer>
+    <div class="footer__awning" aria-hidden="true">
+      <span class="footer__rod"></span><span class="footer__cloth"></span>
+      <div class="toran" data-toran></div>
+    </div>
+    <div class="footer__board">
+      <div class="sign" data-sign>
+        <div class="sign__bulbs" data-bulbs aria-hidden="true"></div>
+        <div class="sign__panel">
+          <i class="screw screw--tl" aria-hidden="true"></i><i class="screw screw--tr" aria-hidden="true"></i><i class="screw screw--bl" aria-hidden="true"></i><i class="screw screw--br" aria-hidden="true"></i>
+          <ul class="sign__placards" aria-label="Counters">
+            <li>Sweets</li><li>Snacks</li><li>Bakery</li><li>Chinese</li><li>North Indian</li>
+          </ul>
+          <div class="sign__mark">
+            <img class="sign__badge" src="assets/icons/logo-badge.png" width="88" height="88" alt="" loading="lazy">
+            <p class="sign__name">Swadishtam</p>
+            <p class="sign__since"><span></span>Since 2007<span></span></p>
+          </div>
+          <div class="sign__ph" data-f-ph></div>
+        </div>
+      </div>
+      <div class="footer__lamp">
+        <p><span class="footer__dot" data-f-pulse aria-hidden="true"></span><span data-clock-status>Checking the hours…</span><span class="footer__clock">· <span data-clock>--:--</span> in Indirapuram</span></p>
+      </div>
+
+      <div class="footer__cols">
+        <div><h3>Visit</h3><address data-f-address></address><a class="ulink" data-directions href="#" target="_blank" rel="noopener">Get directions ↗</a></div>
+        <div><h3>Order</h3><a class="ulink" href="#menu">Browse the menu</a><div data-f-phones></div></div>
+        <div><h3>Follow</h3><div data-f-social></div></div>
+        <div><h3>On this page</h3><a class="ulink" href="#plates">Counters</a><a class="ulink" href="#mithai">Mithai</a><a class="ulink" href="#menu">Menu</a><a class="ulink" href="#reviews">Reviews</a><a class="ulink" href="#visit">Visit</a></div>
+      </div>
+      <div class="footer__base">
+        <p>© <span data-year></span> Swadishtam · Indirapuram</p>
+        <p data-fssai></p>
+        <button type="button" class="footer__up" data-top>Back to top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="actionbar" data-actionbar>
+    <a data-tel="0" href="#">Call</a>
+    <a data-directions href="#" target="_blank" rel="noopener">Directions</a>
+    <button type="button" data-open-cart>Order <span class="count" data-cart-count>0</span></button>
+  </div>
+
+  <!-- CART + DELIVERY CHECKOUT -->
+  <div class="drawer" data-drawer hidden>
+    <div class="drawer__scrim" data-close-cart></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1" data-step="cart">
+      <header class="drawer__head">
+        <button class="round drawer__back" type="button" data-back aria-label="Back to your order">←</button>
+        <div>
+          <h2 id="drawer-title" data-drawer-title>Your order</h2>
+          <ol class="steps" aria-label="Checkout steps"><li data-s="cart"><b>1</b>Order</li><li data-s="details"><b>2</b>Delivery details</li></ol>
+        </div>
+        <button class="round" type="button" data-close-cart aria-label="Close">✕</button>
+      </header>
+
+      <div class="drawer__body" data-pane="cart">
+        <div class="drawer__tools" data-cart-tools hidden>
+          <span data-cart-sum></span>
+          <button type="button" class="clearall" data-clear-all><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-clear-label>Clear all</span></button>
+        </div>
+        <div data-cart-body></div>
+      </div>
+      <footer class="drawer__foot" data-pane="cart" data-cart-foot>
+        <dl class="totals" data-totals></dl>
+        <button class="btn btn--red btn--block" type="button" data-to-details>Continue to delivery details <span aria-hidden="true">→</span></button>
+      </footer>
+
+      <form class="drawer__body checkout" data-pane="details" data-checkout novalidate>
+        <p class="checkout__intro">Where should we deliver? Swadishtam will confirm availability, delivery charge and timing on WhatsApp.</p>
+        <div class="grid2">
+          <div class="field"><label for="co-name">Full name</label><input id="co-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="co-phone">Mobile number</label><input id="co-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="10-digit mobile"></div>
+        </div>
+        <div class="field"><label for="co-house">House / flat no. &amp; building</label><input id="co-house" name="house" autocomplete="address-line1" required></div>
+        <div class="field"><label for="co-area">Area / locality</label><input id="co-area" name="area" autocomplete="address-line2" required placeholder="e.g. Ahinsa Khand 2, Indirapuram"></div>
+        <div class="grid2">
+          <div class="field"><label for="co-landmark">Landmark <span>(optional)</span></label><input id="co-landmark" name="landmark"></div>
+          <div class="field"><label for="co-pin">PIN code</label><input id="co-pin" name="pin" inputmode="numeric" autocomplete="postal-code" required maxlength="6" placeholder="201014"></div>
+        </div>
+        <div class="field"><label for="co-note">Delivery instructions <span>(optional)</span></label><textarea id="co-note" name="note" rows="2" placeholder="e.g. call on arrival, less spicy"></textarea></div>
+        <div class="summary" data-summary></div>
+        <p class="form-error" data-co-error role="alert"></p>
+        <button class="btn btn--red btn--block" type="submit">Send order on WhatsApp</button>
+        <p class="fine">Your order is <strong>confirmed only after Swadishtam replies</strong> on WhatsApp. Nothing is paid on this website.</p>
+        <button type="button" class="textbtn" data-copy-order>Copy order text instead</button>
+      </form>
+    </aside>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script type="application/ld+json" id="ld"></script>
+  <script>
+    // failsafe: if any script fails, never leave the page hidden behind the loader
+    setTimeout(function () { var l = document.querySelector(".loader"); if (l) l.classList.add("is-done"); document.body.classList.remove("is-loading"); }, 4500);
+  </script>
+  <script src="js/config.js?v=16"></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js?v=16" defer></script>
+</body>
+</html>
