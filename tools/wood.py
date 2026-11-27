@@ -46,4 +46,4 @@ im=Image.fromarray((img*255).astype(np.uint8))
 out=sys.argv[1]
 im.save(out+"-2400.webp",quality=82,method=6)
 im.resize((1400,933),Image.LANCZOS).save(out+"-1400.webp",quality=80,method=6)
-im.resize((600,400)).save("/home/claude/wood_preview.png")
+im.resize((600,400)).save("wood_preview.png")
