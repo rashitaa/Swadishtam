@@ -733,11 +733,6 @@
   function initFooter() {
     const H = C.hours, o = toMin(H.open), c = toMin(H.close), sign = $("[data-sign]");
     $("[data-f-ph]").innerHTML = `<small>Ph.</small>` + C.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.display)}</a>`).join("");
-    // bulbs along the top of the board
-    const bulbs = $("[data-bulbs]");
-    const buildBulbs = () => { const n = Math.max(8, Math.round(bulbs.clientWidth / 54)); if (bulbs.children.length === n) return;
-      bulbs.innerHTML = Array.from({ length: n }, (_, k) => `<i class="bulb" style="--d:${((k * 0.37) % 3.2).toFixed(2)}s"></i>`).join(""); };
-    buildBulbs(); addEventListener("resize", buildBulbs);
     // lights: on while the shop is open
     let open = false, seen = reduced;
     const apply = () => { sign.classList.toggle("is-lit", open && seen); };
