@@ -516,7 +516,7 @@
     const cards = $$(".deck__card", stage), animate = gsap && !reduced;
     let order = cards.map((_, i) => i), busy = false;
     const ROT = [-3, 6, -8];
-    const pose = (d) => ({ x: d * 34, y: d * -24, rotate: ROT[d % 3], scale: 1 - d * 0.05 });
+    const pose = (d) => ({ x: d * 34, y: d * -24, rotate: ROT[d % 3], scale: 1 - d * 0.05, opacity: 1 });
     const caption = () => { const i = order[0], b = B[i];
       $("[data-deck-no]").textContent = `${String(i + 1).padStart(2, "0")} / ${String(B.length).padStart(2, "0")}`;
       $("[data-deck-name]").textContent = b.name; $("[data-deck-note]").textContent = b.note; };
@@ -740,11 +740,7 @@
     buildBulbs(); addEventListener("resize", buildBulbs);
     // lights: on while the shop is open
     let open = false, seen = reduced;
-    const apply = (flicker) => {
-      const on = open; const was = sign.classList.contains("is-lit");
-      sign.classList.toggle("is-lit", on && seen);
-      if (flicker && on && !was && seen && !reduced) { sign.classList.add("is-flicker"); setTimeout(() => sign.classList.remove("is-flicker"), 1150); }
-    };
+    const apply = () => { sign.classList.toggle("is-lit", open && seen); };
     const tick = () => {
       const t = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
       const { min, day } = nowIST(); const now = H.days.includes(day) && min >= o && min < c;
