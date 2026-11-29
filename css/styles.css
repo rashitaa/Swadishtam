@@ -5,6 +5,7 @@
    Instrument Sans (UI) and Tiro Devanagari Hindi.
    ===================================================================== */
 :root {
+  color-scheme: only light;
   --cream: #f3eadb; --cream-2: #ebdfca; --paper: #fbf7f0;
   --ink: #241710; --ink-2: #6e5a4c; --line: rgb(36 23 16 / .14);
   --red: #d9301f; --red-d: #b52618; --green: #4d7a37;
