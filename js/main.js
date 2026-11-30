@@ -387,11 +387,11 @@
     message(form) {
       const f = new FormData(form), t = this.totals(), g = (k) => (f.get(k) || "").toString().trim();
       const lines = this.lines.map((l, k) => { const it = byId[l.id]; return `${k + 1}. ${it.name}${l.opt ? ` (${l.opt})` : ""} × ${l.qty} @ ${rupee(it.price)} = ${rupee(it.price * l.qty)}`; });
-      return ["🛵 *New delivery order request: Swadishtam website*", "", "*Order*", ...lines, "",
+      return ["*New delivery order request: Swadishtam website*", "", "*Order*", ...lines, "",
         `Subtotal: ${rupee(t.sub)}`, t.feeKnown ? `Delivery charge: ${rupee(t.fee)}` : "Delivery charge: please confirm",
         t.feeKnown ? `*Total: ${rupee(t.total)}*` : `*Total: ${rupee(t.sub)} + delivery (if any)*`, "",
-        "*Deliver to*", g("name"), `📞 ${g("phone")}`, g("house"), g("area"), g("landmark") ? `Landmark: ${g("landmark")}` : "", `PIN: ${g("pin")}`,
-        g("note") ? `\nInstructions: ${g("note")}` : "", "", "Please confirm availability, delivery charge and time. 🙏"]
+        "*Deliver to*", g("name"), `Phone: ${g("phone")}`, g("house"), g("area"), g("landmark") ? `Landmark: ${g("landmark")}` : "", `PIN: ${g("pin")}`,
+        g("note") ? `\nInstructions: ${g("note")}` : "", "", "Please confirm availability, delivery charge and time. Thank you."]
         .filter((x, k, a) => !(x === "" && a[k - 1] === "")).join("\n");
     },
   };
