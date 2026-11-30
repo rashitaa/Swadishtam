@@ -691,6 +691,7 @@ html.is-locked .toast.is-on { transform: translate3d(-50%, 0, 0); }
   .nav__order { padding: 0 .5rem 0 1rem; }
   .nav__order::before { content: "Order"; }
   .hero { min-height: auto; padding-bottom: 2.5rem; }
+  .hero__comp { margin-block: clamp(2.2rem, 10vw, 3.4rem); }
   .hero__title { font-size: clamp(3.2rem, 19.5vw, 8rem); row-gap: 24vw; }
   .hero__line--top { transform: translateX(-4%); }
   .hero__line--bot { transform: translateX(3%); }
