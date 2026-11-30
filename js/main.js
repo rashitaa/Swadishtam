@@ -26,6 +26,8 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
+  const DEMO = !!(C.demo && C.demo.on);
+  const ZOMATO = (C.social.find((s) => s.id === "zomato") || {}).url || "#";
   const wa = (text) => `https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(text)}`;
   const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.location.mapsQuery)}`;
   const gsap = window.gsap && window.ScrollTrigger ? window.gsap : null;
@@ -37,8 +39,13 @@
   /* ---------------- static content ---------------- */
   function renderStatic() {
     const phones = C.contact.phones, L = C.location;
-    $$("[data-tel]").forEach((a) => { const p = phones[+a.dataset.tel] || phones[0]; a.href = `tel:${p.tel}`; });
-    $$("[data-tel-label]").forEach((s) => (s.textContent = (phones[+s.dataset.telLabel] || {}).display || ""));
+    if (DEMO) {
+      // demo mode: the call buttons become links to the shop's own Zomato page
+      $$("[data-tel]").forEach((a) => { a.href = ZOMATO; a.target = "_blank"; a.rel = "noopener"; a.textContent = a.closest(".actionbar") ? "Zomato" : "Order on Zomato ↗"; });
+    } else {
+      $$("[data-tel]").forEach((a) => { const p = phones[+a.dataset.tel] || phones[0]; a.href = `tel:${p.tel}`; });
+      $$("[data-tel-label]").forEach((s) => (s.textContent = (phones[+s.dataset.telLabel] || {}).display || ""));
+    }
     $$("[data-directions]").forEach((a) => (a.href = mapsDir));
     const addr = `${esc(L.line1)}<br>${esc(L.line2)}<br>${esc(L.city)}`;
     $("[data-address]").innerHTML = addr; $("[data-f-address]").innerHTML = addr;
@@ -48,13 +55,20 @@
       magicpin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>' };
     $("[data-f-social]").innerHTML = C.social.map((s) => `<a class="social-pill" href="${esc(s.url)}" target="_blank" rel="noopener">${icons[s.id] || ""}${esc(s.label)}</a>`).join("");
     $("[data-visit-social]").innerHTML = C.social.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${icons[s.id] || ""}${esc(s.label)}</a>`).join("");
-    $("[data-f-phones]").innerHTML = phones.map((p) => `<a class="ulink" href="tel:${p.tel}">${esc(p.display)}</a>`).join("") + `<a class="ulink" href="${wa("Namaste Swadishtam!")}" target="_blank" rel="noopener">WhatsApp</a>`;
+    if (DEMO) $("[data-f-phones]").innerHTML = `<a class="ulink" href="${ZOMATO}" target="_blank" rel="noopener">Order on Zomato ↗</a><span class="demo-note">Phone and WhatsApp are switched off in this demo.</span>`;
+    else $("[data-f-phones]").innerHTML = phones.map((p) => `<a class="ulink" href="tel:${p.tel}">${esc(p.display)}</a>`).join("") + `<a class="ulink" href="${wa("Namaste Swadishtam!")}" target="_blank" rel="noopener">WhatsApp</a>`;
     $("[data-fssai]").textContent = `FSSAI Licence No.: ${C.business.fssai}`;
-    $$("[data-mithai-ask]").forEach((a) => (a.href = wa("Namaste Swadishtam! What mithai do you have today? Please share prices and box sizes.")));
-    $$("[data-bulk]").forEach((a) => (a.href = wa("Namaste Swadishtam! I'd like to ask about an order for a function / festival.\n\nOccasion:\nDate:\nWhat I need:")));
+    if (DEMO) {
+      $$("[data-mithai-ask]").forEach((a) => { a.href = "#visit"; a.removeAttribute("target"); a.textContent = "Visit the shop"; });
+      $$("[data-bulk]").forEach((a) => { if (a.classList.contains("visit__bulk")) { a.hidden = true; return; } a.href = "#menu"; a.removeAttribute("target"); a.textContent = "Browse the menu"; });
+      const lede = $(".menu__lede"); if (lede) lede.textContent = "Add dishes to try the ordering flow. This is a demo: no order is placed or sent to the shop.";
+    } else {
+      $$("[data-mithai-ask]").forEach((a) => (a.href = wa("Namaste Swadishtam! What mithai do you have today? Please share prices and box sizes.")));
+      $$("[data-bulk]").forEach((a) => (a.href = wa("Namaste Swadishtam! I'd like to ask about an order for a function / festival.\n\nOccasion:\nDate:\nWhat I need:")));
+    }
     $("[data-year]").textContent = new Date().getFullYear();
     const ld = { "@context": "https://schema.org", "@type": "FoodEstablishment", name: C.business.name, foundingDate: String(C.business.since),
-      telephone: phones[0].tel, servesCuisine: ["Indian sweets", "North Indian", "Chinese", "Rolls"], sameAs: C.social.map((s) => s.url),
+      ...(DEMO ? {} : { telephone: phones[0].tel }), servesCuisine: ["Indian sweets", "North Indian", "Chinese", "Rolls"], sameAs: C.social.map((s) => s.url),
       address: { "@type": "PostalAddress", streetAddress: `${L.line1}, ${L.line2}`, addressLocality: "Ghaziabad", addressRegion: "Uttar Pradesh", postalCode: "201014", addressCountry: "IN" } };
     if (C.hours.verified) ld.openingHours = `Mo-Su ${C.hours.open}-${C.hours.close}`;
     $("#ld").textContent = JSON.stringify(ld);
@@ -73,7 +87,7 @@
     const tick = () => { const { min, day } = nowIST(); const open = H.days.includes(day) && min >= o && min < c;
       pill.classList.toggle("is-open", open); pill.lastElementChild.textContent = open ? `Open now · till ${fmt(c)}` : `Closed · opens ${fmt(o)}`; };
     tick(); setInterval(tick, 60000);
-    $("[data-hours]").textContent = `Open ${fmt(o)} – ${fmt(c)}, every day${H.verified ? "." : " (as listed online; call to confirm)."}`;
+    $("[data-hours]").textContent = `Open ${fmt(o)} – ${fmt(c)}, every day${H.verified ? "." : (DEMO ? " (as listed online)." : " (as listed online; call to confirm).")}`;
   }
 
   /* ---------------- native scrolling + nav ---------------- */
@@ -411,7 +425,7 @@
       });
       $("[data-totals]").innerHTML = `<dt>Items</dt><dd>${n}</dd><dt>Subtotal</dt><dd>${rupee(t.sub)}</dd><dt>Delivery</dt><dd>${t.feeKnown ? rupee(t.fee) : "Confirmed by shop"}</dd><dt class="grand">Total</dt><dd class="grand">${rupee(t.total)}${t.feeKnown ? "" : " +"}</dd>`;
       const min = C.delivery.minOrder, short = typeof min === "number" && t.sub < min, go = $("[data-to-details]");
-      go.disabled = short; go.innerHTML = short ? `Add ${rupee(min - t.sub)} more to order` : `Continue to delivery details <span aria-hidden="true">→</span>`;
+      go.disabled = short; go.innerHTML = short ? `Add ${rupee(min - t.sub)} more to order` : `${DEMO ? "Place demo order" : "Continue to delivery details"} <span aria-hidden="true">→</span>`;
       $("[data-summary]").innerHTML = `<div><span>${n} item${n === 1 ? "" : "s"}</span><span>${rupee(t.sub)}</span></div><div><span>Delivery</span><span>${t.feeKnown ? rupee(t.fee) : "Confirmed by shop"}</span></div><div class="tot"><span>Total</span><span>${rupee(t.total)}${t.feeKnown ? "" : " + delivery"}</span></div>`;
     }
   }
@@ -427,8 +441,8 @@
   let lastFocus = null;
   const panel = () => $(".drawer__panel");
   function setStep(step) {
-    panel().dataset.step = step; $("[data-drawer-title]").textContent = step === "cart" ? "Your order" : "Delivery details";
-    if (step === "details") setTimeout(() => $("#co-name").focus(), 50); else panel().focus();
+    panel().dataset.step = step; $("[data-drawer-title]").textContent = step === "cart" ? "Your order" : DEMO ? "Demo order" : "Delivery details";
+    if (step === "details" && !DEMO) setTimeout(() => $("#co-name").focus(), 50); else panel().focus();
   }
   function openCart() {
     const d = $("[data-drawer]"); lastFocus = document.activeElement; d.hidden = false; setStep("cart");
@@ -483,6 +497,12 @@
       if (!ca.classList.contains("is-armed")) { ca.classList.add("is-armed"); cl.textContent = "Tap again to clear"; armT = setTimeout(disarm, 3200); return; }
       disarm(); cart.clear(); toast("Order cleared. Start afresh whenever you like."); panel().focus();
     });
+    if (DEMO) {
+      // demo mode: no personal details are collected and nothing is sent anywhere
+      $("[data-checkout]").innerHTML = `<div data-summary hidden></div><div class="demo-done"><span class="demo-done__tag">Demo only</span><h3>No order has been placed.</h3><p>This is a concept website made for a college project. Swadishtam does not take orders through it, nothing is sent to the shop and nothing is paid here.</p><p>To order from the real Swadishtam, use the shop’s own Zomato page.</p><a class="btn btn--red btn--block" href="${ZOMATO}" target="_blank" rel="noopener">Order on Zomato ↗</a><button type="button" class="textbtn" data-back>Back to my order</button></div>`;
+      const s2 = $('.steps [data-s="details"]'); if (s2) s2.innerHTML = "<b>2</b>Demo";
+      return;
+    }
     const form = $("[data-checkout]"), err = $("[data-co-error]");
     const saved = store.get("sw-addr", {}); Object.entries(saved).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
     form.elements.pin.addEventListener("input", (e) => (e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6)));
@@ -616,7 +636,7 @@
       <img class="r-logo" src="assets/icons/logo-badge.png" width="46" height="46" alt="">
       <p class="r-c r-shop">SWADISHTAM</p>
       <p class="r-c r-sm">SWEETS · SNACKS · BAKERY</p>
-      <p class="r-c r-sm">GF 06, G.C. SHOPICS, MALL ROAD<br>AHINSA KHAND 2, INDIRAPURAM<br>PH: ${esc(ph)}</p>
+      <p class="r-c r-sm">GF 06, G.C. SHOPICS, MALL ROAD<br>AHINSA KHAND 2, INDIRAPURAM${DEMO ? "" : "<br>PH: " + esc(ph)}</p>
       <hr class="r-hr r-hr--d">
       <p class="r-c r-title">GUEST REVIEW</p>
       <hr class="r-hr">
@@ -732,7 +752,7 @@
   /* ---------------- footer: awning, swinging marigold toran, a signboard lit while the shop is open ---------------- */
   function initFooter() {
     const H = C.hours, o = toMin(H.open), c = toMin(H.close), sign = $("[data-sign]");
-    $("[data-f-ph]").innerHTML = `<small>Ph.</small>` + C.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.display)}</a>`).join("");
+    $("[data-f-ph]").innerHTML = DEMO ? `<small>Concept site</small><span>Not the real shop</span>` : `<small>Ph.</small>` + C.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.display)}</a>`).join("");
     // lights: on while the shop is open
     let open = false, seen = reduced;
     const apply = () => { sign.classList.toggle("is-lit", open && seen); };
