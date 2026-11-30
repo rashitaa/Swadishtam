@@ -754,15 +754,6 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; -
 .demo-done h3 { font-size: 1.9rem; line-height: 1.05; margin: 0; }
 .demo-done p { margin: 0; color: var(--ink-2); font-size: var(--t-small); line-height: 1.6; }
 .demo-done .btn { justify-self: stretch; }
-.demo-done .summary { width: 100%; }
-.demo-lines div { align-items: baseline; } .demo-lines div span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.demo-flag { padding-left: .9rem; border-left: 3px solid var(--red); color: var(--ink) !important; }
-.demo-prep { display: grid; justify-items: center; text-align: center; gap: .9rem; padding: 3.5rem 0 2rem; }
-.demo-prep h3 { font-size: 1.7rem; margin: 0; line-height: 1.1; } .demo-prep p { margin: 0; color: var(--ink-2); font-size: var(--t-small); }
-.demo-stack { width: 76px; } .demo-stack circle { fill: var(--ink); transform-box: fill-box; transform-origin: center; animation: drop .5s var(--ease) both; }
-.demo-stack circle:nth-child(2) { animation-delay: .1s } .demo-stack circle:nth-child(3) { animation-delay: .2s }
-.demo-stack circle:nth-child(4) { animation-delay: .32s } .demo-stack circle:nth-child(5) { animation-delay: .42s }
-.demo-stack circle:nth-child(6) { animation-delay: .56s; fill: var(--red); }
-@media (prefers-reduced-motion: reduce) { .demo-stack circle { animation: none; } }
+
 @media (max-width: 720px) { :root { --banner-h: 32px; } .demo-banner { font-size: .68rem; gap: .45rem; } .demo-banner__long { display: none; } .demo-banner__short { display: inline; } }
 @media (max-width: 400px) { .demo-banner__more { display: none; } }

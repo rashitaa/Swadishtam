@@ -440,22 +440,10 @@
 
   let lastFocus = null;
   const panel = () => $(".drawer__panel");
-  let demoT = 0;
-  function demoPane() {
-    const body = $("[data-demo-body]"); if (!body) return;
-    clearTimeout(demoT);
-    const n = cart.count(), t = cart.totals();
-    body.innerHTML = `<div class="demo-prep" role="status"><svg class="demo-stack" viewBox="0 0 120 112" aria-hidden="true"><circle cx="30" cy="88" r="15"/><circle cx="60" cy="88" r="15"/><circle cx="90" cy="88" r="15"/><circle cx="45" cy="62" r="15"/><circle cx="75" cy="62" r="15"/><circle cx="60" cy="36" r="15"/></svg><h3>Preparing your demo order…</h3><p>Packing ${n} item${n === 1 ? "" : "s"}. No kitchen is involved: this is only a demo.</p></div>`;
-    demoT = setTimeout(() => {
-      const rows = cart.lines.map((l) => { const it = byId[l.id]; return `<div><span>${esc(it.name)}${l.opt ? ` · ${esc(l.opt)}` : ""} × ${l.qty}</span><span>${rupee(it.price * l.qty)}</span></div>`; }).join("");
-      body.innerHTML = `<div class="demo-done"><span class="demo-done__tag">Demo only</span><h3>Here’s what your order would look like.</h3><div class="summary demo-lines">${rows}<div class="tot"><span>Total</span><span>${rupee(t.total)}${t.feeKnown ? "" : " + delivery"}</span></div></div><p class="demo-flag"><b>No order has been placed.</b> This is a concept website made for a college project. Swadishtam does not take orders through it, nothing is sent to the shop and nothing is paid here.</p><p>To order the real thing, use the shop’s own Zomato page.</p><a class="btn btn--red btn--block" href="${ZOMATO}" target="_blank" rel="noopener">Order on Zomato ↗</a><button type="button" class="textbtn" data-back>Back to my order</button></div>`;
-      const h = $("h3", body); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
-    }, reduced ? 500 : 1700);
-  }
   function setStep(step) {
-    if (DEMO) { clearTimeout(demoT); if (step === "details") demoPane(); }
+    if (DEMO && step === "details" && window.__demoReset) window.__demoReset();
     panel().dataset.step = step; $("[data-drawer-title]").textContent = step === "cart" ? "Your order" : DEMO ? "Demo order" : "Delivery details";
-    if (step === "details" && !DEMO) setTimeout(() => $("#co-name").focus(), 50); else panel().focus();
+    if (step === "details") setTimeout(() => $("#co-name").focus(), 50); else panel().focus();
   }
   function openCart() {
     const d = $("[data-drawer]"); lastFocus = document.activeElement; d.hidden = false; setStep("cart");
@@ -511,9 +499,23 @@
       disarm(); cart.clear(); toast("Order cleared. Start afresh whenever you like."); panel().focus();
     });
     if (DEMO) {
-      // demo mode: no personal details are collected and nothing is sent anywhere
-      $("[data-checkout]").innerHTML = `<div data-summary hidden></div><div data-demo-body></div>`;
-      const s2 = $('.steps [data-s="details"]'); if (s2) s2.innerHTML = "<b>2</b>Demo";
+      // demo mode: the form comes pre-filled with sample details, nothing is saved or sent,
+      // and "Place demo order" leads to a clear "no order has been placed" panel
+      const form = $("[data-checkout]");
+      const sample = { name: "Sample Name", phone: "98XXXXXXXX", house: "Flat 000, Sample Apartments", area: "Sample Area, Indirapuram", pin: "201014" };
+      Object.entries(sample).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+      form.elements.phone.removeAttribute("required"); form.elements.phone.setAttribute("inputmode", "text");
+      $(".checkout__intro", form).innerHTML = "<strong>Demo form.</strong> Please don’t enter real details. Nothing you type here is saved or sent anywhere.";
+      form.querySelector('button[type="submit"]').innerHTML = `Place demo order <span aria-hidden="true">→</span>`;
+      const fine = $(".fine", form); if (fine) fine.textContent = "Demo only. No order is placed, nothing is sent to the shop and nothing is paid on this website.";
+      const cp = $("[data-copy-order]", form); if (cp) cp.hidden = true;
+      const s2 = $('.steps [data-s="details"]'); if (s2) s2.innerHTML = "<b>2</b>Details";
+      const done = document.createElement("div"); done.className = "demo-done"; done.style.display = "none";
+      done.innerHTML = `<span class="demo-done__tag">Demo only</span><h3 tabindex="-1">No order has been placed.</h3><p>This is a concept website made for a college project. Swadishtam does not take orders through it, nothing is sent to the shop and nothing is paid here.</p><p>To order from the real Swadishtam, use the shop’s own Zomato page.</p><a class="btn btn--red btn--block" href="${ZOMATO}" target="_blank" rel="noopener">Order on Zomato ↗</a><button type="button" class="textbtn" data-back>Back to my order</button>`;
+      form.append(done);
+      const show = (isDone) => [...form.children].forEach((c) => { c.style.display = c === done ? (isDone ? "" : "none") : (isDone ? "none" : ""); });
+      window.__demoReset = () => show(false);
+      form.addEventListener("submit", (e) => { e.preventDefault(); show(true); $("h3", done).focus({ preventScroll: true }); form.scrollTop = 0; });
       return;
     }
     const form = $("[data-checkout]"), err = $("[data-co-error]");
