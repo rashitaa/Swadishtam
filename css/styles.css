@@ -744,11 +744,10 @@ img, svg, a { -webkit-user-drag: none; user-drag: none; }
 input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default; }
 
 /* ---------- demo banner and demo-mode notes ---------- */
-.demo-banner { position: fixed; inset: 0 0 auto; z-index: 250; height: var(--banner-h); display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 0 var(--gutter); background: var(--ink); color: #f6e9d6; font-size: .74rem; letter-spacing: .02em; line-height: 1.2; text-align: center; }
-.demo-banner__dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #f3b43c; }
+.demo-banner { position: fixed; inset: 0 0 auto; z-index: 250; height: var(--banner-h); display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 0 var(--gutter); background: var(--red); color: #fff; font-size: .74rem; letter-spacing: .02em; line-height: 1.2; text-align: center; }
 .demo-banner__short { display: none; }
-.demo-banner__more { flex: none; color: #f3b43c; text-underline-offset: 3px; white-space: nowrap; }
-.demo-banner__more:hover { color: #fff; }
+.demo-banner__more { flex: none; color: #fff; font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+.demo-banner__more:hover { color: #fbe7c8; }
 .demo-note { display: block; margin-top: .45rem; font-size: .78rem; opacity: .65; }
 .demo-done { display: grid; gap: 1rem; justify-items: start; padding: .25rem 0 1rem; }
 .demo-done__tag { display: inline-block; padding: .25rem .7rem; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
