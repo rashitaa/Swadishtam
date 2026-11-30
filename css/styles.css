@@ -201,14 +201,14 @@ body.nav-hidden .nav { transform: translate3d(0, -110%, 0); }
 .menu__table::before { top: 0; height: 14px; background: linear-gradient(rgb(255 226 190 / .22), rgb(255 226 190 / 0)); box-shadow: inset 0 1px 0 rgb(255 232 200 / .25); }
 .menu__table::after { bottom: 0; height: 26px; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .32)); box-shadow: inset 0 -1px 0 rgb(255 232 200 / .12); }
 
-.mplace { --lift: 0; position: relative; z-index: 1; max-width: 1260px; margin: 0 auto; perspective: 2200px; perspective-origin: 50% 0; }
+.mplace { position: relative; z-index: 1; max-width: 1260px; margin: 0 auto; perspective: 2200px; perspective-origin: 50% 0; }
 .mcard { position: relative; padding: clamp(1.6rem, 4vw, 4rem) clamp(1.1rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem); border-radius: 5px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(178deg, #fdfaf4 0%, #f9f3e8 55%, #f5eddf 100%);
   transform-origin: 50% 0; }
 .mcard::before { content: ""; position: absolute; inset: clamp(8px, 1vw, 14px); border: 1px solid rgb(36 23 16 / .13); border-radius: 3px; pointer-events: none; }
 .mcard::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), inset 0 -1px 0 rgb(120 80 40 / .12); }
 /* two shadows: one for the card in the air, one for the card resting on wood. --lift (1 → 0) blends between them */
-.mplace__shadow { position: absolute; inset: 0; border-radius: 5px; pointer-events: none; }
+.mplace__shadow { --lift: 0; position: absolute; inset: 0; border-radius: 5px; pointer-events: none; }
 .mplace__shadow::before, .mplace__shadow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .mplace__shadow::before { opacity: calc(1 - var(--lift)); box-shadow: 0 1px 1px rgb(15 7 2 / .45), 0 3px 5px -1px rgb(15 7 2 / .4), 0 16px 26px -12px rgb(15 7 2 / .6), 0 46px 80px -34px rgb(15 7 2 / .7); }
 .mplace__shadow::after { opacity: var(--lift); transform: translate3d(0, calc(var(--lift) * 70px), 0) scale(calc(1 - var(--lift) * .03)); box-shadow: 0 50px 110px -24px rgb(15 7 2 / .7), 0 120px 160px -60px rgb(15 7 2 / .5); }
@@ -540,8 +540,7 @@ html.is-locked .orderbar { transform: translate3d(-50%, calc(100% + 2rem), 0); }
 .mcover::before { content: ""; position: absolute; inset: clamp(4px, .55vw, 7px); border: 1.5px dashed rgb(244 205 160 / .5); border-radius: 8px; pointer-events: none; }
 .mcover > .mcard { box-shadow: 0 1px 1px rgb(0 0 0 / .35), 0 6px 12px -6px rgb(0 0 0 / .45); }
 .mplace__shadow { border-radius: 12px; }
-.mplace.is-moving .mcover { will-change: transform;
-  transform: translate3d(0, calc(var(--lift) * -46px), 0) rotateX(calc(var(--lift) * -9deg)) rotate(calc(var(--lift) * -1.6deg)) scale(calc(1 + var(--lift) * .045)); }
+.mplace.is-moving .mcover { will-change: transform; }
 .mcard__corner { position: absolute; z-index: 1; width: 26px; height: 26px; border: 1.5px solid rgb(181 38 24 / .55); pointer-events: none; }
 .mcard__corner::after { content: ""; position: absolute; width: 5px; height: 5px; background: rgb(181 38 24 / .6); rotate: 45deg; }
 .mcard__corner--tl { left: clamp(16px, 1.8vw, 24px); top: clamp(16px, 1.8vw, 24px); border-right: 0; border-bottom: 0; } .mcard__corner--tl::after { left: 5px; top: 5px; }

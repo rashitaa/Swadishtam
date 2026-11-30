@@ -199,8 +199,10 @@
     let i = 0, busy = false;
     $("[data-p-total]").textContent = String(S.length).padStart(2, "0");
     tabs.innerHTML = S.map((s, n) => `<button type="button" role="tab" aria-selected="${n === 0}" tabindex="${n ? -1 : 0}" data-go="${n}"><span>${esc(s.en)}</span><span lang="hi">${esc(s.hi)}</span></button>`).join("");
-    // preload all plate images so switching never waits on the network
-    S.forEach((s) => { const p = new Image(); p.src = s.img; });
+    // Preload and keep every plate image (held in `cache` so the browser can't drop them), so a swap
+    // never waits on the network or on decoding. Without this the previous image could flash first.
+    const cache = S.map((s) => { const p = new Image(); p.decoding = "async"; p.src = s.img; return p; });
+    cache.forEach((p) => p.decode && p.decode().catch(() => {}));
     const paint = (n) => {
       const s = S[n];
       root.style.setProperty("--tone", s.tone);
@@ -216,11 +218,18 @@
       n = (n + S.length) % S.length; if (n === i || busy) return;
       if (!gsap || reduced) { i = n; paint(i); return; }
       busy = true;
-      gsap.timeline({ onComplete: () => (busy = false) })
+      const tl = gsap.timeline({ onComplete: () => (busy = false) });
+      tl
         .to(plate, { rotate: -50 * dir, xPercent: -35 * dir, opacity: 0, scale: 0.85, duration: 0.45, ease: "power3.in" })
         .to(".plates__name > span, .plates__desc", { yPercent: -40, opacity: 0, stagger: 0.04, duration: 0.3, ease: "power2.in" }, 0)
         .to("[data-p-ghost]", { opacity: 0, duration: 0.3 }, 0)
-        .add(() => { i = n; paint(i); })
+        .add(() => {
+          // swap the picture while the plate is invisible, and only fade it back in once the new image is ready
+          i = n; paint(i); tl.pause();
+          const resume = () => tl.paused() && tl.resume();
+          Promise.resolve(img.decode ? img.decode() : null).catch(() => {}).then(resume);
+          setTimeout(resume, 1500);
+        })
         .fromTo(plate, { rotate: 60 * dir, xPercent: 35 * dir, opacity: 0, scale: 0.85 }, { rotate: 0, xPercent: 0, opacity: 1, scale: 1, duration: 1.1, ease: "expo.out" })
         .fromTo(".plates__name > span, .plates__desc", { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.06, duration: 0.8, ease: "expo.out" }, "<0.1")
         .to("[data-p-ghost]", { opacity: 1, duration: 0.8 }, "<");
@@ -873,9 +882,14 @@
     gsap.fromTo("[data-table]", { "--tin": () => (innerWidth < 700 ? "3%" : "6%"), "--trad": "44px" }, { "--tin": "0%", "--trad": "0px", ease: "none", scrollTrigger: { trigger: ".menu", start: "top bottom", end: "top 20%", scrub: true, invalidateOnRefresh: true } });
     const mp = $("[data-mplace]");
     if (mp) {
-      mp.classList.add("is-moving"); mp.style.setProperty("--lift", 1);
-      gsap.to(mp, { "--lift": 0, ease: "power2.inOut", scrollTrigger: { trigger: mp, start: "top 98%", end: "top 28%", scrub: 0.9 },
-        onUpdate() { mp.classList.toggle("is-moving", this.progress() < 1); } });
+      // The card's settle is animated on the card and its shadow only. Driving a CSS variable on the whole
+      // .mplace made the browser re-style every dish row on every scroll frame, which stalled phones and tablets.
+      const cv = $(".mcover", mp), sh = $(".mplace__shadow", mp);
+      mp.classList.add("is-moving"); sh.style.setProperty("--lift", 1);
+      gsap.set(cv, { y: -46, rotationX: -9, rotation: -1.6, scale: 1.045, transformOrigin: "50% 0" });
+      gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: mp, start: "top 98%", end: "top 28%", scrub: 0.9, onLeave: () => mp.classList.remove("is-moving"), onEnterBack: () => mp.classList.add("is-moving") } })
+        .to(cv, { y: 0, rotationX: 0, rotation: 0, scale: 1 }, 0)
+        .to(sh, { "--lift": 0 }, 0);
     }
     gsap.from(".mithai__en, .mithai__hi", { yPercent: 60, opacity: 0, stagger: 0.12, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".mithai", start: "top 70%" } });
     gsap.to(".mithai__ghost", { xPercent: -18, ease: "none", scrollTrigger: { trigger: ".mithai", start: "top bottom", end: "bottom top", scrub: true } });
