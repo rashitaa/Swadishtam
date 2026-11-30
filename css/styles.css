@@ -589,6 +589,7 @@ html.is-locked .orderbar { transform: translate3d(-50%, calc(100% + 2rem), 0); }
 .social-pill { display: flex; align-items: center; gap: .6rem; width: fit-content; min-height: 40px; margin-bottom: .45rem; padding: 0 1rem 0 .35rem; border-radius: 99px; border: 1px solid rgb(246 233 214 / .16); transition: background-color .3s, color .3s, border-color .3s; }
 .social-pill:hover { background: #f1e6d6; color: var(--ink); border-color: #f1e6d6; }
 .social-pill svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--red); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.footer__note { margin: 0; padding: 1.25rem 0; border-top: 1px solid rgb(246 233 214 / .16); font-size: .76rem; line-height: 1.6; color: #b39a7e; }
 .footer__base { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; padding: 1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom)); border-top: 1px solid rgb(246 233 214 / .16); font-size: .76rem; color: #b39a7e; }
 .footer__base p { margin: 0; }
 .footer__up { background: none; border: 0; color: inherit; cursor: pointer; min-height: 44px; font-size: .76rem; }
