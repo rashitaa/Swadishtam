@@ -776,7 +776,7 @@
   /* ---------------- footer: awning, swinging marigold toran, a signboard lit while the shop is open ---------------- */
   function initFooter() {
     const H = C.hours, o = toMin(H.open), c = toMin(H.close), sign = $("[data-sign]");
-    $("[data-f-ph]").innerHTML = DEMO ? `<small>Demo site by</small><span>Rashita Arora</span>` : `<small>Ph.</small>` + C.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.display)}</a>`).join("");
+    $("[data-f-ph]").innerHTML = DEMO ? `<small>Designed by</small><span>Rashita Arora</span>` : `<small>Ph.</small>` + C.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.display)}</a>`).join("");
     // lights: on while the shop is open
     let open = false, seen = reduced;
     const apply = () => { sign.classList.toggle("is-lit", open && seen); };
