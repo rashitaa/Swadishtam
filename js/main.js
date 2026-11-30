@@ -440,7 +440,20 @@
 
   let lastFocus = null;
   const panel = () => $(".drawer__panel");
+  let demoT = 0;
+  function demoPane() {
+    const body = $("[data-demo-body]"); if (!body) return;
+    clearTimeout(demoT);
+    const n = cart.count(), t = cart.totals();
+    body.innerHTML = `<div class="demo-prep" role="status"><svg class="demo-stack" viewBox="0 0 120 112" aria-hidden="true"><circle cx="30" cy="88" r="15"/><circle cx="60" cy="88" r="15"/><circle cx="90" cy="88" r="15"/><circle cx="45" cy="62" r="15"/><circle cx="75" cy="62" r="15"/><circle cx="60" cy="36" r="15"/></svg><h3>Preparing your demo order…</h3><p>Packing ${n} item${n === 1 ? "" : "s"}. No kitchen is involved: this is only a demo.</p></div>`;
+    demoT = setTimeout(() => {
+      const rows = cart.lines.map((l) => { const it = byId[l.id]; return `<div><span>${esc(it.name)}${l.opt ? ` · ${esc(l.opt)}` : ""} × ${l.qty}</span><span>${rupee(it.price * l.qty)}</span></div>`; }).join("");
+      body.innerHTML = `<div class="demo-done"><span class="demo-done__tag">Demo only</span><h3>Here’s what your order would look like.</h3><div class="summary demo-lines">${rows}<div class="tot"><span>Total</span><span>${rupee(t.total)}${t.feeKnown ? "" : " + delivery"}</span></div></div><p class="demo-flag"><b>No order has been placed.</b> This is a concept website made for a college project. Swadishtam does not take orders through it, nothing is sent to the shop and nothing is paid here.</p><p>To order the real thing, use the shop’s own Zomato page.</p><a class="btn btn--red btn--block" href="${ZOMATO}" target="_blank" rel="noopener">Order on Zomato ↗</a><button type="button" class="textbtn" data-back>Back to my order</button></div>`;
+      const h = $("h3", body); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }, reduced ? 500 : 1700);
+  }
   function setStep(step) {
+    if (DEMO) { clearTimeout(demoT); if (step === "details") demoPane(); }
     panel().dataset.step = step; $("[data-drawer-title]").textContent = step === "cart" ? "Your order" : DEMO ? "Demo order" : "Delivery details";
     if (step === "details" && !DEMO) setTimeout(() => $("#co-name").focus(), 50); else panel().focus();
   }
@@ -499,7 +512,7 @@
     });
     if (DEMO) {
       // demo mode: no personal details are collected and nothing is sent anywhere
-      $("[data-checkout]").innerHTML = `<div data-summary hidden></div><div class="demo-done"><span class="demo-done__tag">Demo only</span><h3>No order has been placed.</h3><p>This is a concept website made for a college project. Swadishtam does not take orders through it, nothing is sent to the shop and nothing is paid here.</p><p>To order from the real Swadishtam, use the shop’s own Zomato page.</p><a class="btn btn--red btn--block" href="${ZOMATO}" target="_blank" rel="noopener">Order on Zomato ↗</a><button type="button" class="textbtn" data-back>Back to my order</button></div>`;
+      $("[data-checkout]").innerHTML = `<div data-summary hidden></div><div data-demo-body></div>`;
       const s2 = $('.steps [data-s="details"]'); if (s2) s2.innerHTML = "<b>2</b>Demo";
       return;
     }
