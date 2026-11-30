@@ -411,9 +411,10 @@
     $$("[data-cart-count]").forEach((c) => { if (c.textContent !== String(n)) { c.textContent = n; if (!reduced) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } } });
     $$("[data-open-cart]").forEach((b) => b.setAttribute("aria-label", `Your order, ${n} item${n === 1 ? "" : "s"}, ${rupee(t.sub)}`));
     // order bar (fixed, transform-animated — never affects layout)
+    document.body.classList.toggle("has-order", n > 0);
     const ob = $("[data-orderbar]"); ob.classList.toggle("is-on", n > 0); ob.setAttribute("aria-hidden", n ? "false" : "true");
     $("button", ob).tabIndex = n ? 0 : -1;
-    $("[data-ob-count]").textContent = n; $("[data-ob-total]").textContent = rupee(t.sub);
+    $("[data-ob-count]").textContent = n; $("[data-ob-count]").nextSibling.textContent = n === 1 ? " item" : " items"; $("[data-ob-total]").textContent = rupee(t.sub);
     // drawer
     const body = $("[data-cart-body]"), foot = $("[data-cart-foot]");
     $("[data-cart-tools]").hidden = !cart.lines.length;

@@ -716,6 +716,10 @@ html.is-locked .toast.is-on { transform: translate3d(-50%, 0, 0); }
   .actionbar a, .actionbar button { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: .4rem; border: 0; border-radius: 99px; background: none; color: var(--paper); text-decoration: none; font-size: .88rem; font-weight: 500; cursor: pointer; }
   .actionbar button { background: var(--red); }
   .actionbar .count { background: var(--paper); color: var(--red); }
+  /* with items in the order, the bottom order capsule takes the place of the nav capsule instead of stacking above it */
+  .orderbar { transition: transform .6s var(--ease), bottom .5s var(--ease); }
+  body.has-order .orderbar { bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+  body.has-order .actionbar { transform: translate3d(0, calc(100% + 2rem), 0); pointer-events: none; }
   .footer__base { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
   .drawer__panel { top: auto; left: .5rem; right: .5rem; bottom: .5rem; width: auto; height: calc(100% - 3rem); transform: translate3d(0, calc(100% + 1rem), 0); }
 }
