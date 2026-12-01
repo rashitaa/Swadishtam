@@ -1,6 +1,6 @@
 # Image sources
 
-## Swadishtam's own photos (supplied by the project owner)
+## Swadishtam's own photos (from the shop's Google Maps listing, uploaded by the owner)
 | File | Notes |
 |---|---|
 | tikka-skewer-*.webp | Hero skewer, cut out from "stuff they sell" photo (background removed, stick kept from the original pixels) |
