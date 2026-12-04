@@ -68,7 +68,7 @@
     }
     $("[data-year]").textContent = new Date().getFullYear();
     const ld = { "@context": "https://schema.org", "@type": "FoodEstablishment", name: C.business.name, foundingDate: String(C.business.since),
-      ...(DEMO ? {} : { telephone: phones[0].tel }), servesCuisine: ["Indian sweets", "North Indian", "Chinese", "Rolls"], sameAs: C.social.map((s) => s.url),
+      servesCuisine: ["Indian sweets", "North Indian", "Chinese", "Rolls"], sameAs: C.social.map((s) => s.url),
       address: { "@type": "PostalAddress", streetAddress: `${L.line1}, ${L.line2}`, addressLocality: "Ghaziabad", addressRegion: "Uttar Pradesh", postalCode: "201014", addressCountry: "IN" } };
     if (C.hours.verified) ld.openingHours = `Mo-Su ${C.hours.open}-${C.hours.close}`;
     $("#ld").textContent = JSON.stringify(ld);
@@ -387,11 +387,11 @@
     message(form) {
       const f = new FormData(form), t = this.totals(), g = (k) => (f.get(k) || "").toString().trim();
       const lines = this.lines.map((l, k) => { const it = byId[l.id]; return `${k + 1}. ${it.name}${l.opt ? ` (${l.opt})` : ""} × ${l.qty} @ ${rupee(it.price)} = ${rupee(it.price * l.qty)}`; });
-      return ["*New delivery order request: Swadishtam website*", "", "*Order*", ...lines, "",
+      return ["*DEMO order from the Swadishtam student website (no real order)*", "", "*Order*", ...lines, "",
         `Subtotal: ${rupee(t.sub)}`, t.feeKnown ? `Delivery charge: ${rupee(t.fee)}` : "Delivery charge: please confirm",
         t.feeKnown ? `*Total: ${rupee(t.total)}*` : `*Total: ${rupee(t.sub)} + delivery (if any)*`, "",
         "*Deliver to*", g("name"), `Phone: ${g("phone")}`, g("house"), g("area"), g("landmark") ? `Landmark: ${g("landmark")}` : "", `PIN: ${g("pin")}`,
-        g("note") ? `\nInstructions: ${g("note")}` : "", "", "Please confirm availability, delivery charge and time. Thank you."]
+        g("note") ? `\nInstructions: ${g("note")}` : "", "", "This is a demo message from a student project. Thank you."]
         .filter((x, k, a) => !(x === "" && a[k - 1] === "")).join("\n");
     },
   };
@@ -538,7 +538,7 @@
       err.textContent = "";
       const keep = {}; ["name", "phone", "house", "area", "landmark", "pin"].forEach((k) => (keep[k] = form.elements[k].value.trim())); store.set("sw-addr", keep);
       const url = wa(cart.message(form)); const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url;
-      toast("WhatsApp is open. Press send. Your order is confirmed once Swadishtam replies.");
+      toast("WhatsApp is open. Press send. This is a demo, so no real order is placed.");
     });
     $("[data-copy-order]").addEventListener("click", async () => {
       const bad = validate(form); if (bad) { err.textContent = bad.msg; bad.el.focus(); return; }

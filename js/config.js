@@ -3,29 +3,28 @@
    Edit this file to change anything on the site. No HTML changes needed.
 
    SOURCES (checked 26 Nov 2026)
-   [SIGN]   Owner-supplied shop photos: name, "Since 2007", categories,
-            phones 98103 28024 / 99106 28024, logo, former name
+   [SIGN]   Shop photos: name, "Since 2007", categories, logo, former name
             "New Aggarwal Sweets Corner".
    [ZOMATO] zomato.com/ncr/swadishtam-indirapuram-ghaziabad
             Address "06, Shop GC, Ground Floor, Ahinsa Khand-2, Mall Road",
-            phone +91 98103 28024, "Delivery only", 4.1★ (106 delivery
+            "Delivery only", 4.1★ (106 delivery
             ratings), cuisines North Indian · Chinese · Rolls · Fast Food.
             Its order page showed NO menu at the time of checking, so the
             prices below could not be cross-checked → flagged below.
    [MAGICPIN] magicpin.in/…/Swadishtam/store/16cab3a  "Verified listing",
             GF 06 G.C. Shopics, hours 9:00 AM – 9:30 PM, 3.7★ (56).
-   [INSTA]  instagram.com/swadishtam.india: a post gives +91 9810328024
-            and "previously New Aggarwal Sweets", matching the signboard.
+   [INSTA]  instagram.com/swadishtam.india: a post says "previously New
+            Aggarwal Sweets", matching the signboard.
    [MENU]   Menu names & prices supplied by the project owner from the
             business's menu listing (Nov 2026).
    [FSSAI]  Sample number only; the real licence number is not used.
    ===================================================================== */
 
 window.SWADISHTAM = {
-  /* DEMO MODE: when on, no phone, call or WhatsApp
+  /* DEMO MODE (keep OFF; the numbers below are the student's own): when on, no phone, call or WhatsApp
      action is live, and ordering ends in a clear "demo, nothing placed" step that
      points to the shop's own Zomato page. Set on: false to restore the real contacts. */
-  demo: { on: true },
+  demo: { on: false },
 
   business: {
     name: "Swadishtam",
@@ -36,12 +35,12 @@ window.SWADISHTAM = {
 
   contact: {
     phones: [
-      { display: "98103 28024", tel: "+919810328024" },
-      { display: "99106 28024", tel: "+919910628024" },
+      { display: "96436 93714", tel: "+919643693714" },
+      { display: "98182 16030", tel: "+919818216030" },
     ],
-    // Orders are sent here. 98103 28024 is the number on Zomato, Instagram
-    // and the signboard. ⚠ Confirm with the owner that it is on WhatsApp.
-    whatsapp: "919810328024",
+    // DEMO: these are the student's own numbers, not Swadishtam's.
+    // Orders open WhatsApp to the student's number, never to the shop.
+    whatsapp: "919643693714",
   },
 
   location: {
