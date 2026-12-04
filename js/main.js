@@ -899,7 +899,7 @@
     gsap.from(".visit h2", { y: 40, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".visit", start: "top 75%" } });
     // shopfront: the frame opens out from an inset as it scrolls in, the photo drifts inside it
     gsap.fromTo(".visit__frame", { clipPath: "inset(14% 10% 14% 10% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", ease: "none", scrollTrigger: { trigger: ".visit__photo", start: "top 90%", end: "center 55%", scrub: true } });
-    gsap.fromTo(".visit__frame img", { scale: 1.3, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: ".visit__photo", start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.fromTo(".visit__frame .visit__map", { scale: 1.06 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".visit__photo", start: "top bottom", end: "bottom top", scrub: true } });
     gsap.from(".visit__photo .photo-pin", { y: 24, opacity: 0, duration: 1, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".visit__photo", start: "top 60%" } });
     gsap.from(".licence h2, .licence__lede", { y: 36, opacity: 0, duration: 1.1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".licence", start: "top 80%" } });
     // the awning unrolls as the footer arrives

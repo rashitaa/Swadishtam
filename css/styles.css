@@ -432,7 +432,8 @@ html.is-locked .orderbar { transform: translate3d(-50%, calc(100% + 2rem), 0); }
 .visit__bulk { font-size: var(--t-small); text-underline-offset: 4px; }
 .visit__photo { position: relative; margin: 0; }
 .visit__frame { overflow: hidden; border-radius: 28px; aspect-ratio: 1200 / 896; background: var(--cream-2); box-shadow: 0 30px 60px -30px rgb(36 23 16 / .45); }
-.visit__frame img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.visit__frame img, .visit__frame .visit__map { display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .visit__map .pulse { animation: none; } }
 .photo-pin { position: absolute; right: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem 0 .9rem; border-radius: 99px; background: rgb(251 247 240 / .93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink); text-decoration: none; font-size: .85rem; font-weight: 500; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .4); transition: background-color .3s, color .3s, transform .4s var(--ease); }
 .photo-pin svg { width: 18px; fill: none; stroke: var(--red); stroke-width: 2; }
 .photo-pin:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }

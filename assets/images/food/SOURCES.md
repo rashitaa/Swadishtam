@@ -5,7 +5,6 @@
 |---|---|
 | tikka-skewer-*.webp | Hero skewer, cut out from "stuff they sell" photo (background removed, stick kept from the original pixels) |
 | box-baklava-*.webp, box-mewa-bites-*.webp, box-kaju-katli-*.webp | Mithai gift boxes, cut out from the grass background |
-| ../storefront-*.webp | Shopfront |
 
 ## Illustrative stock (Pexels License: free for commercial use, no attribution required)
 | File | Original |
