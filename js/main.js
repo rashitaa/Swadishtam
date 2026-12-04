@@ -57,7 +57,7 @@
     $("[data-visit-social]").innerHTML = C.social.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${icons[s.id] || ""}${esc(s.label)}</a>`).join("");
     if (DEMO) $("[data-f-phones]").innerHTML = `<a class="ulink" href="${ZOMATO}" target="_blank" rel="noopener">Order on Zomato ↗</a><span class="demo-note">Phone and WhatsApp are switched off in this demo.</span>`;
     else $("[data-f-phones]").innerHTML = phones.map((p) => `<a class="ulink" href="tel:${p.tel}">${esc(p.display)}</a>`).join("") + `<a class="ulink" href="${wa("Namaste Swadishtam!")}" target="_blank" rel="noopener">WhatsApp</a>`;
-    $("[data-fssai]").textContent = `FSSAI Licence No.: ${C.business.fssai}`;
+    $("[data-fssai]").textContent = `Sample FSSAI No. (demo only): ${C.business.fssai}`;
     if (DEMO) {
       $$("[data-mithai-ask]").forEach((a) => { a.href = "#visit"; a.removeAttribute("target"); a.textContent = "Visit the shop"; });
       $$("[data-bulk]").forEach((a) => { if (a.classList.contains("visit__bulk")) { a.hidden = true; return; } a.href = "#menu"; a.removeAttribute("target"); a.textContent = "Browse the menu"; });
@@ -740,7 +740,7 @@
       { len: 2, tag: "State", k: "Digits 2–3", v: "State code", d: "The state or union territory that issued it." },
       { len: 2, tag: "Year", k: "Digits 4–5", v: "Year of issue", d: "The year the licence or registration was granted." },
       { len: 3, tag: "Office", k: "Digits 6–8", v: "Issuing office", d: "The code of the food-safety office that issued it." },
-      { len: 6, tag: "Business no.", k: "Digits 9–14", v: "Business number", d: "Swadishtam’s own number, unique to this food business." },
+      { len: 6, tag: "Business no.", k: "Digits 9–14", v: "Business number", d: "The business’s own number, unique to each food business." },
     ];
     let at = 0;
     box.innerHTML = G.map((g, k) => { const part = num.slice(at, at + g.len); at += g.len;

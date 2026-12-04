@@ -18,7 +18,7 @@
             and "previously New Aggarwal Sweets", matching the signboard.
    [MENU]   Menu names & prices supplied by the project owner from the
             business's menu listing (Nov 2026).
-   [FSSAI]  Licence number supplied by the project owner.
+   [FSSAI]  Sample number only; the real licence number is not used.
    ===================================================================== */
 
 window.SWADISHTAM = {
@@ -31,7 +31,7 @@ window.SWADISHTAM = {
     name: "Swadishtam",
     since: 2007,
     formerly: "New Aggarwal Sweets Corner",
-    fssai: "22724692000781", // ⚠ verify against the physical licence before publishing
+    fssai: "12345678901234", // SAMPLE number for demonstration only (not a real licence)
   },
 
   contact: {
