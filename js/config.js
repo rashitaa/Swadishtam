@@ -25,7 +25,7 @@ window.SWADISHTAM = {
   /* DEMO MODE: when on, no phone, call or WhatsApp
      action is live, and ordering ends in a clear "demo, nothing placed" step that
      points to the shop's own Zomato page. Set on: false to restore the real contacts. */
-  demo: { on: false },
+  demo: { on: true },
 
   business: {
     name: "Swadishtam",
